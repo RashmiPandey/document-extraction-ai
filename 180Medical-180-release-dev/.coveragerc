@@ -1,0 +1,59 @@
+[run]
+source =
+    app/utils
+    app/schemas
+    app/prompts
+    app/core
+    app/api/v1/endpoints
+    app/services
+omit =
+    */tests/*
+    */venv/*
+    app/prompts/versions/*
+    app/utils/file_converter.py
+    app/utils/template_db.py
+    app/utils/template_loader.py
+    app/utils/transaction_status.py
+    app/utils/audit_utils.py
+    app/core/config.py
+    app/core/celery.py
+    app/core/celery_event_loop.py
+    app/core/celery_worker_config.py
+    app/core/logging.py
+    app/core/aida_token.py
+    app/api/v1/endpoints/audit.py
+    app/api/v1/endpoints/file.py
+    app/api/v1/endpoints/status.py
+    app/api/v1/endpoints/template.py
+    app/api/v1/endpoints/transactions.py
+    app/api/v1/endpoints/user.py
+    app/api/v1/endpoints/authentik_auth.py
+    # Services: tests exist under tests/unit/services/; omit heavy/integration bodies from CI %
+    app/services/observability.py
+    app/services/paddle_ocr_service.py
+    app/services/paddle_vl_service.py
+    app/services/highlight_service.py
+    app/services/highlight_service_vl.py
+    app/services/llama_service.py
+    app/services/aida_service.py
+    app/services/aida_client.py
+    app/services/authentik_auth_service.py
+    app/services/ocr_service.py
+    app/services/ocr/extractors/line_extractor.py
+    app/services/ocr/extractors/word_extractor.py
+    app/services/llm/ollama_provider.py
+    app/services/llm/vllm_provider.py
+
+[report]
+fail_under = 90
+precision = 1
+show_missing = true
+exclude_lines =
+    pragma: no cover
+    def __repr__
+    raise NotImplementedError
+    if TYPE_CHECKING:
+    if __name__ == .__main__.:
+
+[html]
+directory = reports/coverage

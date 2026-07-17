@@ -1,0 +1,106 @@
+# =============================================================================
+# 180Medical Backend - Production Dependencies (Current System)
+# =============================================================================
+# Install: pip install -r requirements.txt
+# =============================================================================
+# NOTE: System binary required for PDF repair fallback:
+#   - ghostscript / gs
+# Install on Ubuntu/Debian:
+#   sudo apt-get install -y ghostscript
+
+# -----------------------------------------------------------------------------
+# Core Web Framework
+# -----------------------------------------------------------------------------
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+python-multipart==0.0.20  # File upload support
+
+# -----------------------------------------------------------------------------
+# Database (PostgreSQL with async support)
+# -----------------------------------------------------------------------------
+SQLAlchemy==2.0.36
+asyncpg==0.30.0  # PostgreSQL async driver
+
+
+# -----------------------------------------------------------------------------
+# Authentication & Security
+# -----------------------------------------------------------------------------
+passlib==1.7.4  # Password hashing
+python-jose[cryptography]==3.3.0  # JWT tokens
+python-dotenv==1.0.1  # Environment variables
+
+# -----------------------------------------------------------------------------
+# Data Validation & Configuration
+# -----------------------------------------------------------------------------
+pydantic==2.8.2
+pydantic-settings==2.7.0
+email-validator==2.3.0
+
+# -----------------------------------------------------------------------------
+# Email
+# -----------------------------------------------------------------------------
+aiosmtplib==3.0.2  # Async SMTP client
+celery>=5.3
+kombu
+billiard
+amqp
+psycopg[binary]
+# -----------------------------------------------------------------------------
+# LangGraph Workflow & AI
+# -----------------------------------------------------------------------------
+langgraph==0.2.45  # Workflow orchestration
+langchain-core==0.3.15  # LangChain core (langgraph dependency)
+
+
+# -----------------------------------------------------------------------------
+# Observability
+# -----------------------------------------------------------------------------
+langfuse==2.35.2  # Observability and tracing for LLM and application flows
+nltk==3.9.1  # Natural Language Toolkit for BLEU score evaluation
+rouge-score==0.1.2  # ROUGE metrics for LLM output evaluation
+
+# -----------------------------------------------------------------------------
+# OCR & Document Processing
+# -----------------------------------------------------------------------------
+pytesseract==0.3.13  # Tesseract OCR wrapper
+pdf2image==1.17.0  # PDF to image conversion
+Pillow==11.0.0  # Image processing
+httpx==0.27.2  # Async HTTP client for Ollama API
+openai>=1.0.0  # OpenAI SDK for vLLM provider (OpenAI-compatible API)
+pypdf==5.1.0  # PDF manipulation
+rapidfuzz==3.10.1  # Fuzzy string matching
+
+# OCR dependencies (OpenCV, Numpy) and optional PaddleOCR engine
+paddlepaddle==3.0.0  # PaddlePaddle deep learning framework
+paddlex==3.4.1  # PaddleX toolkit (PP-OCRv5 pipeline)
+paddleocr==3.4.0  # PaddleOCR engine
+opencv-python-headless==4.11.0.86  # OpenCV (headless for server environments)
+numpy==1.26.4  # Numerical computing
+
+# -----------------------------------------------------------------------------
+# Data Comparison & Diffing
+# -----------------------------------------------------------------------------
+deepdiff==6.7.1  # Deep difference and search of Python objects
+
+# =============================================================================
+# Total: 16 packages (12 existing + 4 new for LangGraph workflow)
+# =============================================================================
+# Installation Instructions:
+# 
+# 1. Create virtual environment:
+#    python3 -m venv venv
+# 
+# 2. Activate virtual environment:
+#    source venv/bin/activate  (Linux/Mac)
+#    venv\Scripts\activate     (Windows)
+# 
+# 3. Install dependencies:
+#    pip install -r requirements.txt
+# 
+# 4. Setup environment:
+#    cp .env.example .env
+#    # Edit .env with your configuration
+# 
+# 5. Run server:
+#    uvicorn app.main:app --reload
+# =============================================================================

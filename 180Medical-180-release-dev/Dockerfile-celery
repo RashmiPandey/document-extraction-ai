@@ -1,0 +1,29 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y \
+    libgl1 \
+    ffmpeg \
+    libsm6 \
+    libxext6 \
+    poppler-utils \
+    tesseract-ocr \
+    ghostscript \
+    && rm -rf /var/lib/apt/lists/*
+
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+
+ENV PYTHONUNBUFFERED=1 \
+    CELERY_WORKER_CONCURRENCY=4 \
+    CELERY_WORKER_MAX_TASKS_PER_CHILD=10 \
+    CELERY_WORKER_PREFETCH_MULTIPLIER=1 \
+    CELERY_ACKS_LATE=True \
+    CELERYD_FORCE_EXECV=True \
+    MAX_IMAGE_PIXELS=None  
+
+CMD ["celery", "-A", "app.core.celery", "worker", "--loglevel=INFO", "--concurrency=4",  "-Q", "upload_queue,process_queue,highlight_queue"]
